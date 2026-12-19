@@ -1,5 +1,233 @@
 [
   {
+    "title": "Aaj Achaanak Gaath Pade",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Aaj Achaanak Gaath Pade.mp3"
+  },
+  {
+    "title": "Abeer Gulaal Udhalit Rang",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Abeer Gulaal Udhalit Rang.mp3"
+  },
+  {
+    "title": "Aiso Kaiso Aayo",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Aiso Kaiso Aayo.mp3"
+  },
+  {
+    "title": "Ajuni Rusun Aahe",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Ajuni Rusun Aahe.mp3"
+  },
+  {
+    "title": "Avagha Rang Ek Jhala",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Avagha Rang Ek Jhala.mp3"
+  },
+  {
+    "title": "Awelich Kewha Daatala Andhaar",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Awelich Kewha Daatala Andhaar.mp3"
+  },
+  {
+    "title": "Chandigarh Kare Aashiqui",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Chandigarh Kare Aashiqui.mp3"
+  },
+  {
+    "title": "Hridaynath Mangeshkar",
+    "artist": "Chhaaya Jaagi",
+    "folder": "originals",
+    "file": "music/originals/Chhaaya Jaagi - Hridaynath Mangeshkar.mp3"
+  },
+  {
+    "title": "Dhund Hote Shabd Saare",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Dhund Hote Shabd Saare.mp3"
+  },
+  {
+    "title": "Dis Nakalat Jati",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Dis Nakalat Jati.mp3"
+  },
+  {
+    "title": "Ek Ves Olandali",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Ek Ves Olandali.mp3"
+  },
+  {
+    "title": "Gaalavar Khali",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Gaalavar Khali.mp3"
+  },
+  {
+    "title": "Instrumental",
+    "artist": "Gaanere Violin",
+    "folder": "originals",
+    "file": "music/originals/Gaanere Violin - Instrumental.mp3"
+  },
+  {
+    "title": "Garajat Basasat Sawan Aayo",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Garajat Basasat Sawan Aayo.mp3"
+  },
+  {
+    "title": "Haa Saagari Kinara",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Haa Saagari Kinara.mp3"
+  },
+  {
+    "title": "Hee Gulabi Hawa",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Hee Gulabi Hawa.mp3"
+  },
+  {
+    "title": "Hridaynath Mangeshkar",
+    "artist": "Ho Chala Jaio",
+    "folder": "originals",
+    "file": "music/originals/Ho Chala Jaio - Hridaynath Mangeshkar.mp3"
+  },
+  {
+    "title": "Jaa Re Jaa Leta Ja",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Jaa Re Jaa Leta Ja.mp3"
+  },
+  {
+    "title": "Jaai Juicha Gandha Matila",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Jaai Juicha Gandha Matila.mp3"
+  },
+  {
+    "title": "Jag Suna Suna Laage",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Jag Suna Suna Laage.mp3"
+  },
+  {
+    "title": "Jeewalagaa Rahile Re Dur Ghar Maajhe",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Jeewalagaa Rahile Re Dur Ghar Maajhe.mp3"
+  },
+  {
+    "title": "Jewha Teechi Ni Mazi",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Jewha Teechi Ni Mazi.mp3"
+  },
+  {
+    "title": "Kadhi Saanjveli Mala Athavuni",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Kadhi Saanjveli Mala Athavuni.mp3"
+  },
+  {
+    "title": "Jagjit Singh",
+    "artist": "Kal Chaudahavi Ki Raat",
+    "folder": "originals",
+    "file": "music/originals/Kal Chaudahavi Ki Raat - Jagjit Singh.mp3"
+  },
+  {
+    "title": "Kanada Vo Vitthalu",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Kanada Vo Vitthalu.mp3"
+  },
+  {
+    "title": "Let The Music Play",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Let The Music Play.mp3"
+  },
+  {
+    "title": "Maalavun Taak Deep",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Maalavun Taak Deep.mp3"
+  },
+  {
+    "title": "Main Ek Sadi Se Baithi Hu",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Main Ek Sadi Se Baithi Hu.mp3"
+  },
+  {
+    "title": "Aga Bai Arechya",
+    "artist": "Man Udhan Varyache",
+    "folder": "originals",
+    "file": "music/originals/Man Udhan Varyache - Aga Bai Arechya.mp3"
+  },
+  {
+    "title": "Mana Manaas Umagat Nahi",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Mana Manaas Umagat Nahi.mp3"
+  },
+  {
+    "title": "Mi Ek Tula Phool Dile",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Mi Ek Tula Phool Dile.mp3"
+  },
+  {
+    "title": "Rahat Fatesh Ali Khan - Omkara",
+    "artist": "Naina",
+    "folder": "originals",
+    "file": "music/originals/Naina - Rahat Fatesh Ali Khan - Omkara.mp3"
+  },
+  {
+    "title": "Navika Re Vara Vahe Re",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Navika Re Vara Vahe Re.mp3"
+  },
+  {
+    "title": "Paahile Na Mi Tula",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Paahile Na Mi Tula.mp3"
+  },
+  {
+    "title": "Amrutacha Ghanu",
+    "artist": "Pail To Ge Kau Kokatahe",
+    "folder": "originals",
+    "file": "music/originals/Pail To Ge Kau Kokatahe - Amrutacha Ghanu.mp3"
+  },
+  {
+    "title": "Piya Ho",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Piya Ho.mp3"
+  },
+  {
+    "title": "Pyar Ka Dard Hain",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Pyar Ka Dard Hain.mp3"
+  },
+  {
+    "title": "RHTDM Theme",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/RHTDM Theme.mp3"
+  },
+  {
     "title": "Raag Kalawati Madhya Laya",
     "artist": "",
     "folder": "originals",
@@ -16,5 +244,71 @@
     "artist": "",
     "folder": "originals",
     "file": "music/originals/Rachna Mishra Khamaj Thumri .mp3"
+  },
+  {
+    "title": "Radha Hi Bawari",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Radha Hi Bawari.mp3"
+  },
+  {
+    "title": "Sajal Nayan Neet Dhaar",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Sajal Nayan Neet Dhaar.mp3"
+  },
+  {
+    "title": "Shakalaka Baby",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Shakalaka Baby.mp3"
+  },
+  {
+    "title": "Wedding Qawwali",
+    "artist": "Sona Sona",
+    "folder": "originals",
+    "file": "music/originals/Sona Sona - Wedding Qawwali.mp3"
+  },
+  {
+    "title": "Sundar Te Dhyan",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Sundar Te Dhyan.mp3"
+  },
+  {
+    "title": "He Geet Jeevanache",
+    "artist": "Sur Yeti Virun Jati",
+    "folder": "originals",
+    "file": "music/originals/Sur Yeti Virun Jati - He Geet Jeevanache.mp3"
+  },
+  {
+    "title": "Tanata Na Dim",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Tanata Na Dim.mp3"
+  },
+  {
+    "title": "Tula Pahile Mi",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Tula Pahile Mi.mp3"
+  },
+  {
+    "title": "Varyavarati Gandha Pasarala",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Varyavarati Gandha Pasarala.mp3"
+  },
+  {
+    "title": "Yeh Mualaqat Ek Bahana Hai",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Yeh Mualaqat Ek Bahana Hai.mp3"
+  },
+  {
+    "title": "Zunjumunju Pahat Zali",
+    "artist": "",
+    "folder": "originals",
+    "file": "music/originals/Zunjumunju Pahat Zali.mp3"
   }
 ]
