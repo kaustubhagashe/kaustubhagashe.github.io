@@ -53,6 +53,13 @@ ICONS = {
     "undo":     '<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
     "refresh":  '<path d="M20 11a8 8 0 0 0-14.9-3M4 5v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3M20 19v-4h-4"/>',
     "cpu":      '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+    "music":    '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    "pause":    '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',
+    "skipprev": '<path d="M6 5v14M19 5l-9 7 9 7z"/>',
+    "skipnext": '<path d="M18 5v14M5 5l9 7-9 7z"/>',
+    "shuffle":  '<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
+    "repeat":   '<path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/>',
+    "volume":   '<path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
     "clock":    '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
 }
 
@@ -67,6 +74,7 @@ NAV = [
     ("chess",    "Chess",               "chess.html",     "chess",    True),
     ("puzzles",  "Puzzles &amp; Games",   "puzzles.html",   "puzzles",  True),
     ("wall",     "My Wall",             "wall.html",      "wall",     True),
+    ("music",    "My Music",            "music.html",     "music",    True),
     ("blog",     "Blog",                "blog.html",      "blog",     False),
     ("advisory", "Investment Advisory", "advisory.html",  "advisory", False),
     ("courses",  "Courses",             "courses.html",   "courses",  False),
@@ -206,6 +214,7 @@ def build():
             "puzzles": "Puzzles and games you can play right here: Wordle, Crossword, Bubble Shooter, Block Blast, Tic Tac Toe, Dots and Boxes, Paper Throw and more.",
             "about": "A note on who I am and what I am interested in.",
             "wall": "My art, Ridhima’s and Minal’s art and craft, and a photo album.",
+            "music": "Listen to my music, build and edit playlists, leave a comment or request a song.",
             "blog": "Notes and essays.",
             "advisory": "Investment advisory.",
             "courses": "Courses and teaching material.",
@@ -363,9 +372,71 @@ def build():
         scripts_extra='<script src="../js/helper-client.js"></script>\n<script src="../js/minichart.js"></script>\n<script src="../js/stock.js"></script>',
         body_class="tool-page tool-wide", desc="Backtest and forecast NSE stocks with many models."))
 
+    # ---------------- Music ----------------
+    mu = f'''      <div class="page-head">
+        <div class="eyebrow">Listening</div>
+        <h1>My Music</h1>
+        <p class="lede">Pick songs from the library, add them to a playlist and press play. Create, rename and edit as many playlists as you like; they are saved in this browser.</p>
+      </div>
+      <div class="mu-grid">
+        <section class="card mu-card" aria-labelledby="mu-lib-h">
+          <div class="mu-head"><h2 id="mu-lib-h">Library</h2><span class="mu-count" id="mu-lib-count"></span></div>
+          <div class="mu-tools">
+            <input class="field-input mu-search" id="mu-q" type="search" placeholder="Search title or artist" aria-label="Search songs" autocomplete="off">
+            <button class="btn" id="mu-selall" type="button">Select all shown</button>
+            <button class="btn btn-primary" id="mu-addsel" type="button" disabled>Add selected</button>
+          </div>
+          <div class="mu-chips" id="mu-chips" role="group" aria-label="Filter by folder"></div>
+          <ul class="mu-list" id="mu-songs"></ul>
+        </section>
+        <section class="card mu-card" aria-labelledby="mu-pl-h">
+          <div class="mu-head"><h2 id="mu-pl-h">Playlists</h2><span class="mu-count" id="mu-pl-count"></span></div>
+          <div class="mu-plbar" id="mu-plbar"></div>
+          <div class="mu-tools">
+            <button class="btn btn-primary" id="mu-playall" type="button">Play playlist</button>
+            <button class="btn" id="mu-clear" type="button">Remove all songs</button>
+          </div>
+          <ul class="mu-list" id="mu-playlist"></ul>
+        </section>
+      </div>
+
+      <div class="section-title"><h2>Comment or request a song</h2><span>I read every message</span></div>
+      <section class="card mu-card">
+        <form class="mu-form" id="mu-form" novalidate>
+          <div><label class="field-label" for="mu-name">Your name</label><input class="field-input" id="mu-name" name="name" type="text" required autocomplete="name"></div>
+          <div><label class="field-label" for="mu-email">Email (optional, for a reply)</label><input class="field-input" id="mu-email" name="email" type="email" autocomplete="email"></div>
+          <div class="mu-full"><label class="field-label" for="mu-type">This is a</label><select class="field-input" id="mu-type" name="type"><option>Comment</option><option>Song request</option></select></div>
+          <div class="mu-full"><label class="field-label" for="mu-msg">Message</label><textarea class="field-input" id="mu-msg" name="message" rows="5" required placeholder="For a request, please include the song title and the artist."></textarea></div>
+          <input class="mu-hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="mu-full mu-send"><button class="btn btn-primary" type="submit">Send</button><p id="mu-status" role="status" aria-live="polite"></p></div>
+        </form>
+        <div id="mu-giscus"></div>
+      </section>
+      <div id="md-body" data-md="content/music.md"></div>
+
+      <div class="mu-player" id="mu-player" role="region" aria-label="Music player">
+        <div class="mu-disc" aria-hidden="true"></div>
+        <div class="mu-now"><b id="mu-np-t">Nothing playing</b><span id="mu-np-a">Add songs to start</span></div>
+        <div class="mu-ctl">
+          <button class="mu-ib" id="mu-shuf" type="button" aria-label="Shuffle" aria-pressed="false" title="Shuffle">{icon("shuffle")}</button>
+          <button class="mu-ib" id="mu-prev" type="button" aria-label="Previous song" title="Previous">{icon("skipprev")}</button>
+          <button class="mu-ib mu-play" id="mu-play" type="button" aria-label="Play" title="Play">{icon("play")}</button>
+          <button class="mu-ib" id="mu-next" type="button" aria-label="Next song" title="Next">{icon("skipnext")}</button>
+          <button class="mu-ib" id="mu-rep" type="button" aria-label="Repeat: off" aria-pressed="false" data-mode="off" title="Repeat: off">{icon("repeat")}</button>
+        </div>
+        <div class="mu-seek"><span id="mu-cur">0:00</span><input type="range" id="mu-seek" min="0" max="1000" value="0" aria-label="Seek"><span id="mu-dur">0:00</span></div>
+        <div class="mu-vol">{icon("volume")}<input type="range" id="mu-vol" min="0" max="1" step="0.01" value="0.8" aria-label="Volume"></div>
+        <audio id="mu-audio" preload="metadata"></audio>
+      </div>'''
+    write("music.html", shell(
+        key="music", title="My Music", body=mu, desc="Listen to my music, build playlists, leave a comment or request a song.",
+        head_extra='<link rel="stylesheet" href="css/music.css">',
+        scripts_extra='<script src="js/music.js"></script>',
+        body_class="music-page"))
+
     # ---------------- Visitor statistics (not in the menu) ----------------
     PAGE_KEYS = ["home", "about", "projects", "projects-handwriting-digitizer", "projects-youtube-downloader", "projects-stock-forecast",
-                 "chess", "puzzles", "wall", "blog", "advisory", "courses", "library", "apps"]
+                 "chess", "puzzles", "wall", "music", "blog", "advisory", "courses", "library", "apps"]
     vs = f'''      <div class="page-head">
         <div class="eyebrow">Site owner</div>
         <h1>Visitor statistics</h1>

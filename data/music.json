@@ -1,0 +1,6 @@
+{
+  "_help": "formEndpoint: a Formspree URL like https://formspree.io/f/abcdwxyz (messages arrive in your inbox). Leave empty to open the visitor's email app instead. giscus: optional public comments via GitHub Discussions (see giscus.app); leave repo empty to turn it off.",
+  "formEndpoint": "",
+  "fallbackEmail": "kaustubh.agashe@gmail.com",
+  "giscus": { "repo": "", "repoId": "", "category": "", "categoryId": "" }
+}

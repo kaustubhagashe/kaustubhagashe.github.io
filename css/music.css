@@ -1,0 +1,111 @@
+/* Music — uses only the tokens and components from site.css */
+.music-page .page { padding-bottom: 150px; }
+
+.mu-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.mu-card { padding: 22px; }
+.mu-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.mu-head h2 { font-size: 1.3rem; }
+.mu-count { color: var(--muted); font-size: .86rem; }
+
+.mu-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.mu-search { flex: 1 1 180px; width: auto; }
+
+.mu-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.mu-chips button {
+  font: 600 .78rem/1 var(--font-sans); padding: 8px 13px; border-radius: 999px; cursor: pointer;
+  color: var(--ink-2); background: var(--surface-2); border: 1px solid var(--line-strong);
+  transition: border-color .15s, color .15s, background-color .15s;
+}
+.mu-chips button:hover { border-color: var(--accent); color: var(--ink); }
+.mu-chips button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+.mu-list { list-style: none; margin: 0; padding: 0; max-height: 470px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.mu-list li {
+  display: flex; align-items: center; gap: 10px; padding: 9px 8px; border-top: 1px solid var(--line);
+  border-radius: 0; position: relative; transition: background-color .15s;
+}
+.mu-list li:first-child { border-top-color: transparent; }
+.mu-list li:hover { background: var(--surface-2); }
+.mu-list li.is-now { background: var(--accent-soft); border-radius: 10px; border-top-color: transparent; }
+.mu-list li.is-now + li { border-top-color: transparent; }
+.mu-list li.is-now::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: var(--accent); }
+.mu-list input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); flex: none; cursor: pointer; }
+.mu-meta { flex: 1; min-width: 0; text-align: left; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.mu-meta b { display: block; font: 600 .94rem/1.35 var(--font-sans); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mu-meta span { display: block; font-size: .8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mu-tag { font: 600 .66rem/1 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-strong); padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+.mu-empty { display: block !important; padding: 22px 8px; color: var(--muted); font-size: .92rem; }
+.mu-empty:hover { background: none !important; }
+
+/* round icon buttons */
+.mu-ib {
+  width: 34px; height: 34px; flex: none; display: grid; place-items: center; cursor: pointer; padding: 0;
+  color: var(--muted); background: none; border: 1px solid transparent; border-radius: 50%;
+  transition: color .15s, border-color .15s, background-color .15s;
+}
+.mu-ib:hover:not(:disabled) { color: var(--accent); border-color: var(--accent-line); }
+.mu-ib .icon { width: 17px; height: 17px; }
+.mu-ib[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-line); }
+.mu-ib:disabled { opacity: .4; cursor: default; }
+.mu-ib[data-mode="one"]::after { content: "1"; position: absolute; font: 700 .55rem/1 var(--font-sans); transform: translate(9px, 9px); }
+#mu-rep { position: relative; }
+
+/* ---------- form ---------- */
+.mu-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.mu-full { grid-column: 1 / -1; }
+.mu-form textarea.field-input { resize: vertical; min-height: 120px; font-weight: 400; line-height: 1.5; }
+.mu-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.mu-send { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+#mu-status { margin: 0; font-size: .9rem; color: var(--muted); }
+#mu-status.ok { color: var(--ok); }
+#mu-status.err { color: var(--bad); }
+#mu-giscus { margin-top: 22px; }
+#mu-giscus:empty { display: none; }
+
+/* ---------- compact player ---------- */
+.mu-player {
+  position: fixed; z-index: 30; left: var(--side-w); right: 0; bottom: 0;
+  display: grid; grid-template-columns: auto minmax(120px, 230px) auto minmax(140px, 1fr) auto;
+  align-items: center; gap: 6px 18px; padding: 12px 28px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(12px); border-top: 1px solid var(--line-strong);
+  box-shadow: 0 -14px 30px -22px rgba(0, 0, 0, .7);
+}
+.mu-disc {
+  width: 46px; height: 46px; border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--accent) 0 16%, var(--bg) 17% 28%, transparent 29%),
+    repeating-radial-gradient(circle, var(--surface-3) 0 2px, var(--surface-2) 2px 4px);
+  border: 1px solid var(--line-strong);
+}
+.mu-player.is-playing .mu-disc { animation: mu-spin 4s linear infinite; }
+@keyframes mu-spin { to { transform: rotate(360deg); } }
+.mu-now { min-width: 0; }
+.mu-now b { display: block; font: 600 .92rem/1.3 var(--font-serif); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mu-now span { display: block; font-size: .78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mu-ctl { display: flex; align-items: center; gap: 2px; }
+.mu-play { width: 42px; height: 42px; margin: 0 4px; color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.mu-play:hover:not(:disabled) { color: var(--accent-ink); filter: brightness(1.1); }
+.mu-play .icon { fill: currentColor; stroke-width: 1.4; }
+.mu-seek { display: flex; align-items: center; gap: 10px; min-width: 0; font: 500 .74rem/1 var(--font-sans); color: var(--muted); font-variant-numeric: tabular-nums; }
+.mu-vol { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.mu-vol input { width: 88px; }
+.mu-player input[type="range"] { width: 100%; min-width: 0; accent-color: var(--accent); cursor: pointer; }
+
+@media (max-width: 1023px) {
+  .mu-player { left: 0; }
+}
+@media (max-width: 900px) {
+  .mu-grid { grid-template-columns: 1fr; }
+  .mu-form { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .music-page .page { padding-bottom: 190px; }
+  .mu-player { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 14px; }
+  .mu-disc { display: none; }
+  .mu-seek { grid-column: 1 / -1; order: 5; }
+  .mu-vol { display: none; }
+  .mu-ib { width: 32px; height: 32px; }
+  .mu-tag { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .mu-player.is-playing .mu-disc { animation: none; } }
